@@ -114,3 +114,9 @@ vercel logs --status-code 500 --since 24h -x --project argos-web
 - `test-strategy` — 테스트 작성 지침
 - `ui-design-system` — 대시보드 UI 톤앤매너/공용 컴포넌트 규칙 (UI 작업 시 필수 참조)
 - `findings-audit`, `ideation`, `persuasion-review` — 감사/기획 워크플로
+
+## GitHub CLI check polling
+
+- Do not run `gh run watch` or `gh pr checks --watch` concurrently across agents, shells, or repositories. If a long-running watcher is necessary, serialize it: only one active watcher for the shared GitHub account.
+- Prefer spaced one-shot `gh pr checks` or `gh run view` calls. Coordinate polling ownership, avoid tight retry loops, and never report an in-progress check as passed.
+- Concurrent watcher traffic can trigger GitHub HTTP 403/secondary rate limits. Stop duplicate watchers, respect `Retry-After` or rate-limit reset and back off before retrying; distinguish rate limiting from authorization failure. Do not log out, rotate credentials, or re-authenticate merely because a poll returned 403.
